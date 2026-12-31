@@ -1,0 +1,23 @@
+{
+  "name": "pinch-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "test": "npm --workspace=shared run test",
+    "build": "npm --workspace=shared run build && npm --workspace=web run build && npm --workspace=server run build",
+    "dev:server": "npm --workspace=server run dev",
+    "dev:web": "npm --workspace=web run dev",
+    "start": "npm --workspace=server run start"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

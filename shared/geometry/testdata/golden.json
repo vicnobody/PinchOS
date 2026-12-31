@@ -1,0 +1,127 @@
+{
+  "description": "Pinch OS golden test vectors covering 4-edge transforms, flush snap, Tetris stagger, portal_too_small, bezelMode, and world-to-viewport projection.",
+  "cases": [
+    {
+      "name": "R_to_L_flush_exact",
+      "specA": { "deviceId": "A", "deviceName": "Phone A", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 8, "B": 4 } },
+      "pinchA": { "edge": "R", "offsetMm": 70 },
+      "specB": { "deviceId": "B", "deviceName": "Phone B", "platform": "android", "widthMm": 68, "heightMm": 146, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 6, "B": 4 } },
+      "pinchB": { "edge": "L", "offsetMm": 70 },
+      "options": { "bezelMode": "physical", "flushSnapMm": 4 },
+      "expect": {
+        "ok": true,
+        "originB": { "x": 69, "y": 0 },
+        "spanAxis": "y",
+        "seamMm": 67,
+        "gapMm": 4,
+        "rangeMm": [0, 140]
+      }
+    },
+    {
+      "name": "R_to_L_flush_snap_within_4mm",
+      "specA": { "deviceId": "A", "deviceName": "Phone A", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchA": { "edge": "R", "offsetMm": 62.5 },
+      "specB": { "deviceId": "B", "deviceName": "Phone B", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchB": { "edge": "L", "offsetMm": 60 },
+      "options": { "bezelMode": "physical", "flushSnapMm": 4 },
+      "expect": {
+        "ok": true,
+        "originB": { "x": 69, "y": 0 },
+        "spanAxis": "y",
+        "seamMm": 67,
+        "gapMm": 4,
+        "rangeMm": [0, 140],
+        "snapped": true
+      }
+    },
+    {
+      "name": "R_to_L_tetris_stagger_up",
+      "specA": { "deviceId": "A", "deviceName": "Phone A", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchA": { "edge": "R", "offsetMm": 30 },
+      "specB": { "deviceId": "B", "deviceName": "Phone B", "platform": "android", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchB": { "edge": "L", "offsetMm": 90 },
+      "options": { "bezelMode": "physical", "flushSnapMm": 4 },
+      "expect": {
+        "ok": true,
+        "originB": { "x": 69, "y": -60 },
+        "spanAxis": "y",
+        "seamMm": 67,
+        "gapMm": 4,
+        "rangeMm": [0, 80],
+        "snapped": false
+      }
+    },
+    {
+      "name": "L_to_R_stagger_down",
+      "specA": { "deviceId": "A", "deviceName": "Phone A", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchA": { "edge": "L", "offsetMm": 100 },
+      "specB": { "deviceId": "B", "deviceName": "Phone B", "platform": "android", "widthMm": 70, "heightMm": 140, "bezelMm": { "L": 3, "R": 3, "T": 3, "B": 3 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchB": { "edge": "R", "offsetMm": 50 },
+      "options": { "bezelMode": "physical", "flushSnapMm": 4 },
+      "expect": {
+        "ok": true,
+        "originB": { "x": -75, "y": 50 },
+        "spanAxis": "y",
+        "seamMm": -2.5,
+        "gapMm": 5,
+        "rangeMm": [50, 140]
+      }
+    },
+    {
+      "name": "B_to_T_stagger_right",
+      "specA": { "deviceId": "A", "deviceName": "Phone A", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchA": { "edge": "B", "offsetMm": 45 },
+      "specB": { "deviceId": "B", "deviceName": "Phone B", "platform": "android", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchB": { "edge": "T", "offsetMm": 20 },
+      "options": { "bezelMode": "physical", "flushSnapMm": 4 },
+      "expect": {
+        "ok": true,
+        "originB": { "x": 25, "y": 144 },
+        "spanAxis": "x",
+        "seamMm": 142,
+        "gapMm": 4,
+        "rangeMm": [25, 65]
+      }
+    },
+    {
+      "name": "T_to_B_collapse_bezel",
+      "specA": { "deviceId": "A", "deviceName": "Phone A", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchA": { "edge": "T", "offsetMm": 32 },
+      "specB": { "deviceId": "B", "deviceName": "Phone B", "platform": "android", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchB": { "edge": "B", "offsetMm": 32 },
+      "options": { "bezelMode": "collapse", "flushSnapMm": 4 },
+      "expect": {
+        "ok": true,
+        "originB": { "x": 0, "y": -140 },
+        "spanAxis": "x",
+        "seamMm": 0,
+        "gapMm": 0,
+        "rangeMm": [0, 65]
+      }
+    },
+    {
+      "name": "reject_portal_too_small",
+      "specA": { "deviceId": "A", "deviceName": "Phone A", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchA": { "edge": "R", "offsetMm": 5 },
+      "specB": { "deviceId": "B", "deviceName": "Phone B", "platform": "android", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchB": { "edge": "L", "offsetMm": 135 },
+      "options": { "bezelMode": "physical", "flushSnapMm": 4, "minPortalMm": 12 },
+      "expect": {
+        "ok": false,
+        "reason": "portal_too_small"
+      }
+    },
+    {
+      "name": "reject_non_complementary",
+      "specA": { "deviceId": "A", "deviceName": "Phone A", "platform": "ios", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchA": { "edge": "R", "offsetMm": 70 },
+      "specB": { "deviceId": "B", "deviceName": "Phone B", "platform": "android", "widthMm": 65, "heightMm": 140, "bezelMm": { "L": 2, "R": 2, "T": 2, "B": 2 }, "safeAreaMm": { "L": 0, "R": 0, "T": 0, "B": 0 } },
+      "pinchB": { "edge": "R", "offsetMm": 70 },
+      "options": { "bezelMode": "physical" },
+      "expect": {
+        "ok": false,
+        "reason": "non_complementary"
+      }
+    }
+  ]
+}
